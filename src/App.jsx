@@ -34,6 +34,22 @@ function App() {
       .catch(err => console.error('Failed to load items:', err));
   }, []);
 
+  // Handle shared loadout from URL parameter
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sharedLoadout = params.get('loadout');
+    
+    if (sharedLoadout) {
+      try {
+        const decodedLoadout = JSON.parse(atob(decodeURIComponent(sharedLoadout)));
+        setLoadout(decodedLoadout);
+        console.log('Loaded shared loadout from URL');
+      } catch (err) {
+        console.error('Failed to load shared loadout:', err);
+      }
+    }
+  }, [setLoadout]);
+
   const handleDrop = (item, slotType) => {
     setLoadout(prev => ({ ...prev, [slotType]: [...prev[slotType], item] }));
   };

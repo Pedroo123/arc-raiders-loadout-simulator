@@ -4,9 +4,9 @@ export default function StatPanel({ stats, loadout }) {
   const [shareMessage, setShareMessage] = useState('');
 
   const generateShareUrl = () => {
-    // Encode loadout data into URL
+    // Encode loadout data into URL using only the origin
     const loadoutData = btoa(JSON.stringify(loadout));
-    const url = `${window.location.origin}${window.location.pathname}?loadout=${encodeURIComponent(loadoutData)}`;
+    const url = `${window.location.origin}?loadout=${encodeURIComponent(loadoutData)}`;
     return url;
   };
 
