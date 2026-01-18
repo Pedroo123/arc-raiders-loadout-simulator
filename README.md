@@ -1,33 +1,189 @@
-# Getting Started with Create React App
+# 🎯 ARC Raiders Loadout Simulator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fan-made web application for building and managing item loadouts for ARC Raiders. Test different weapon and gear combinations with real-time stats calculation.
 
-## Available Scripts
+![Status](https://img.shields.io/badge/Status-Ready%20for%20Deploy-green)
+![React](https://img.shields.io/badge/React-19.2.3-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-In the project directory, you can run:
+## 🚀 Quick Deploy to Vercel
 
-### `npm start`
+Your app is configured and ready to deploy! Choose your path:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 🟢 Easiest: Automated Setup
+```bash
+bash deploy.sh
+```
+This script verifies everything and shows next steps.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 🟡 Manual: 3 Steps
+1. Push to GitHub: `git push origin main`
+2. Go to: https://vercel.com/new
+3. Click "Deploy"
 
-### `npm test`
+See [QUICK_DEPLOY.md](QUICK_DEPLOY.md) for detailed instructions.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## ✨ Features
 
-### `npm run build`
+### Loadout Management
+- 🎯 **7 Loadout Slots**: Primary, Secondary, Augment, Shield, Healing, Grenade, Trap
+- 📦 **Multi-Item Support**: Stack multiple items per slot
+- 🔄 **Drag & Drop**: Intuitive item management
+- ⚡ **Real-Time Stats**: DPS, Defense, Weight calculated instantly
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Item System
+- 🔍 **Advanced Filtering**: Search by name and type
+- ⭐ **Rarity System**: 5-tier visual hierarchy (Common → Legendary)
+- 🖼️ **Item Details**: Comprehensive effect information
+- 📊 **Multi-Language**: 20+ supported languages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### User Experience
+- 🎨 **Professional UI**: Black/gold/blue glassmorphism design
+- 📱 **Responsive Layout**: Works on all devices
+- 🔗 **Share Loadouts**: Generate shareable URLs
+- 📄 **Info Pages**: Privacy Policy & Contact information
+- 🧭 **Easy Navigation**: Sidebar menu for quick access
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🛠️ Local Development
+
+### Prerequisites
+- Node.js 16+ and npm
+- Git
+
+### Setup
+```bash
+npm install
+npm run dev         # Starts both backend + React app
+# Backend: http://localhost:5000
+# Frontend: http://localhost:3000
+```
+
+### Available Scripts
+
+```bash
+npm start           # React development server
+npm run build       # Production build
+npm run server      # Node.js backend only
+npm run dev         # Concurrent (server + React)
+npm test            # Run tests
+```
+
+## 📁 Project Structure
+
+```
+arc-loadout-simulator/
+├── src/
+│   ├── components/           # React components
+│   │   ├── Armory.jsx
+│   │   ├── ItemCard.jsx
+│   │   ├── LoadoutSlot.jsx
+│   │   ├── StatPanel.jsx
+│   │   ├── PrivacyPolicy.jsx
+│   │   └── Contacts.jsx
+│   ├── hooks/
+│   │   └── useLoadout.js     # State management
+│   ├── data/items/           # Item JSON files
+│   ├── App.jsx               # Main app
+│   └── App.css               # All styling
+├── api/
+│   └── items.js              # Serverless backend (Vercel)
+├── public/
+│   └── index.html
+├── vercel.json               # Vercel config
+└── server.js                 # Local dev server
+```
+
+## 🔧 Configuration Files
+
+- **[vercel.json](vercel.json)** - Vercel deployment configuration
+- **[api/items.js](api/items.js)** - Serverless API function
+- **[.vercelignore](.vercelignore)** - Deployment ignore patterns
+
+## 📚 Documentation
+
+| Document | Purpose | Read Time |
+|----------|---------|-----------|
+| [QUICK_DEPLOY.md](QUICK_DEPLOY.md) | 5-minute deployment guide | 5 min |
+| [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) | Complete deployment docs | 10 min |
+| [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) | Pre/post deployment checks | Reference |
+| [DEPLOYMENT_READY.md](DEPLOYMENT_READY.md) | Technical setup overview | 15 min |
+| [SERVER_SETUP.md](SERVER_SETUP.md) | Local server configuration | 10 min |
+
+## 🎮 How to Use
+
+1. **Browse Items**: Use the Armory panel to search and filter items
+2. **Build Loadout**: Drag items to loadout slots (max stack sizes enforced)
+3. **Check Stats**: Real-time calculation of DPS, Defense, and Weight
+4. **Share**: Generate and share your loadout via URL
+
+## 🚀 Deployed Version
+
+Your app is ready for Vercel deployment with:
+
+✅ Global CDN for fast loading
+✅ Automatic HTTPS/SSL
+✅ Serverless backend (no server to manage)
+✅ Auto-deployments on Git push
+✅ Free tier included
+✅ One-click rollback
+✅ Custom domain support
+
+## 🔗 Live Deployment
+
+After deploying to Vercel, your app will be available at:
+```
+https://your-app-name.vercel.app
+```
+
+## 💡 Deployment Benefits
+
+| Feature | Benefit |
+|---------|---------|
+| **CDN** | 99.99% uptime, global fast access |
+| **Auto HTTPS** | Security by default (free SSL) |
+| **Git Integration** | Push to deploy, no manual steps |
+| **Preview URLs** | Test changes before production |
+| **Analytics** | Monitor traffic and performance |
+| **Rollback** | Instant recovery if issues arise |
+| **Scaling** | Automatically handles traffic spikes |
+
+## 📝 Environment Variables
+
+No secret keys required for basic deployment! If needed later, add in Vercel dashboard:
+```
+Settings > Environment Variables
+```
+
+## 🐛 Troubleshooting
+
+### Items not loading after deploy?
+→ Check Vercel Functions logs → `/api/items`
+
+### Seeing old version?
+→ Hard refresh (Ctrl+Shift+R) or clear cache
+
+### API returns 404?
+→ Verify `api/items.js` exists in project root
+
+See [DEPLOYMENT_READY.md](DEPLOYMENT_READY.md#-troubleshooting) for more help.
+
+## 📄 License
+
+This is a fan-made simulator for ARC Raiders. All rights to ARC Raiders belong to their respective owners.
+
+## 🤝 Contributing
+
+Contributions welcome! Feel free to submit issues and enhancement requests.
+
+## 📞 Support
+
+- **Vercel Issues**: https://vercel.com/docs
+- **React Help**: https://react.dev
+- **GitHub Help**: https://docs.github.com
+
+---
+
+**Ready to launch?** Start with [QUICK_DEPLOY.md](QUICK_DEPLOY.md) 🚀
 
 ### `npm run eject`
 
